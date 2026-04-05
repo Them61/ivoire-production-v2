@@ -22,7 +22,7 @@ export default function EventsList() {
   const otherUpcoming = upcomingEvents.filter(e => e.id !== featuredEvent?.id);
 
   return (
-    <main className="pt-32">
+    <main className="pt-28">
       <section className="px-6 max-w-7xl mx-auto pb-24">
         <BackButton to="/" />
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">

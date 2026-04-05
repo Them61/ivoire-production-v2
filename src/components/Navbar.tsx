@@ -3,8 +3,47 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import { cn } from '../types';
+import NavbarMenu, { IMenu } from './ui/navbar-menu';
+import { events as staticEvents } from '../data/events';
 
-const navLinks = [
+/* ── Build the nav menu list from live event data ─────────── */
+function buildMenu(): IMenu[] {
+  const upcoming = staticEvents
+    .filter(e => e.status === 'upcoming')
+    .slice(0, 5)
+    .map((e, i) => ({
+      id: 200 + i,
+      title: e.title,
+      url: `/events/${e.id}`,
+      meta: new Date(e.date).toLocaleDateString('fr-CA', { day: '2-digit', month: 'long' }),
+      badge: e.status === 'upcoming' ? 'Bientôt' : undefined,
+    }));
+
+  return [
+    { id: 1, title: 'Accueil', url: '/' },
+    {
+      id: 2,
+      title: 'Événements',
+      url: '/events',
+      dropdown: true,
+      items: [
+        ...upcoming,
+        {
+          id: 299,
+          title: 'Galerie des éditions',
+          url: '/gallery',
+          meta: 'Découvrez les éditions passées',
+        },
+      ],
+    },
+    { id: 3, title: 'Tables VIP', url: '/vip' },
+    { id: 4, title: 'Galerie', url: '/gallery' },
+    { id: 5, title: 'FAQ', url: '/faq' },
+    { id: 6, title: 'À propos', url: '/about' },
+  ];
+}
+
+const mobileNavLinks = [
   { name: 'Accueil', href: '/' },
   { name: 'Événements', href: '/events' },
   { name: 'Tables VIP', href: '/vip' },
@@ -24,11 +63,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const menuList = buildMenu();
+
   return (
     <nav
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 py-4',
-        scrolled ? 'bg-bg/80 backdrop-blur-md border-b border-white/5 py-3' : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6',
+        scrolled
+          ? 'py-2 bg-black/70 backdrop-blur-xl border-b border-white/8 shadow-[0_1px_40px_rgba(0,0,0,0.6)]'
+          : 'py-3 bg-transparent'
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -36,30 +79,19 @@ export default function Navbar() {
           <img 
             src="/assets/images/logo2.png" 
             alt="Ivoire Production Logo" 
-            className="h-24 md:h-32 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+            className="h-14 md:h-16 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.href}
-              className={cn(
-                'text-[11px] font-black uppercase tracking-[0.2em] hover:text-primary transition-colors',
-                location.pathname === link.href ? 'text-primary' : 'text-white/60'
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <div className="flex items-center gap-3">
+        {/* Desktop Nav — uses animated NavbarMenu */}
+        <div className="hidden md:flex items-center gap-2">
+          <NavbarMenu list={menuList} />
+          <div className="flex items-center gap-3 ml-4">
             <Link
               to="/waitlist"
               className="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all"
             >
-              Liste d'attente
+              Liste d&apos;attente
             </Link>
             <Link
               to="/events"
@@ -88,7 +120,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             className="absolute top-full left-0 right-0 bg-bg/95 backdrop-blur-xl border-b border-white/5 p-8 flex flex-col gap-6 md:hidden"
           >
-            {navLinks.map((link) => (
+            {mobileNavLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.href}
@@ -105,7 +137,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="bg-white/5 border border-white/10 text-white text-center py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-sm"
               >
-                Liste d'attente
+                Liste d&apos;attente
               </Link>
               <Link
                 to="/events"

@@ -68,7 +68,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <main className="pb-24 pt-32">
+    <main className="pb-24 pt-28">
       <div className="px-6 max-w-7xl mx-auto mb-16">
         <BackButton to="/" />
         <span className="text-primary font-black uppercase tracking-[0.4em] text-[10px] mb-6 block">Immersive</span>

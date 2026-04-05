@@ -16,6 +16,7 @@ import WaitlistPage from './pages/WaitlistPage';
 import WaitlistConfirmationPage from './pages/WaitlistConfirmationPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import InfiniteScrollingBackground from './components/ui/InfiniteScrollingBackground';
 
 function AppContent() {
   const location = useLocation();
@@ -49,6 +50,7 @@ function AppContent() {
 export default function App() {
   return (
     <Router>
+      <InfiniteScrollingBackground />
       <ScrollToTop />
       <WaitlistPopup />
       <AppContent />

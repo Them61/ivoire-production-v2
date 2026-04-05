@@ -1,22 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Montserrat", sans-serif;
-  
+  /* ── Typography — Option A: Afro Chic Premium Nightlife ── */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
+
   --color-bg: #000000;
   --color-ink: #FFFFFF;
   --color-primary: #FF521B;
   --color-accent: #FF521B;
+  
+  /* Refined Ivorian National Palette — Luxury Editorial */
+  --color-ivory: #F9F8F3;
+  --color-terracotta: #ED680E;
+  --color-emerald: #1F3A3D;
+  --color-onyx: #121212;
+
   --color-glass: rgba(255, 255, 255, 0.05);
   --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-ivory: rgba(249, 248, 243, 0.1);
+
 
   --animate-slow-zoom: slow-zoom 25s infinite alternate ease-in-out;
+  --animate-shimmer: shimmer 2s linear infinite;
 
   @keyframes slow-zoom {
     from { transform: scale(1); }
     to { transform: scale(1.1); }
+  }
+
+  @keyframes shimmer {
+    from { background-position: 0 0; }
+    to { background-position: -200% 0; }
+  }
+
+  @keyframes bg-scrolling-reverse {
+    from { background-position: 0 0; }
+    to { background-position: 400px 400px; }
   }
 }
 
@@ -42,19 +64,46 @@
   --primary: #FF521B;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @layer base {
   body {
     @apply bg-bg text-ink font-sans antialiased selection:bg-primary selection:text-white;
+    font-size: 16px;
+    line-height: 1.6;
     letter-spacing: -0.01em;
   }
-  
+
+  /* Bebas Neue — grands titres */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-black tracking-tighter uppercase;
+    @apply font-display tracking-tighter uppercase;
+    font-weight: 400; /* Bebas Neue is always single-weight */
+  }
+
+  /* Cormorant Garamond italic — sous-titres accent */
+  .font-accent, .text-accent-serif {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
 }
 
+
 .glass {
   @apply bg-neutral-900/40 backdrop-blur-md border border-white/10;
+}
+
+.glass-premium {
+  @apply bg-white/5 backdrop-blur-xl border border-white/15 shadow-[20px_20px_50px_rgba(0,0,0,0.5)] inset-shadow-xs;
+}
+
+.shimmer-btn {
+  background: linear-gradient(90deg, #FF521B 0%, #FF8A65 45%, #FF521B 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
 }
 
 .text-gradient {
@@ -70,4 +119,78 @@
 }
 ::-webkit-scrollbar-thumb {
   @apply bg-white/20 rounded-full hover:bg-white/30 transition-colors;
+}
+
+/* ── Global Breathing Room ─────────────────────────────────── */
+
+/* Section wrapper — generous vertical rhythm */
+.section {
+  padding-top: 8rem;    /* 128px */
+  padding-bottom: 8rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 10rem;   /* 160px */
+    padding-bottom: 10rem;
+  }
+}
+
+/* Inner container — constrained width + auto margins */
+.section-inner {
+  max-width: 80rem;   /* 1280px */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Section header block — label + title + subtitle */
+.section-header {
+  margin-bottom: 4rem;    /* 64px */
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section-header {
+    margin-bottom: 5rem;  /* 80px */
+  }
+}
+
+.section-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #FF521B;
+  margin-bottom: 1rem;
+}
+
+/* Card inner padding — roomier than before */
+.card-body {
+  padding: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .card-body {
+    padding: 3rem;
+  }
+}
+
+/* Bump body legibility */
+body {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ── Hero Portal (Runway Style) ─────────────────────────── */
+.portal-clip {
+  clip-path: ellipse(45% 50% at 50% 50%);
+}
+
+@media (min-width: 768px) {
+  .portal-clip {
+    clip-path: ellipse(38% 50% at 50% 50%);
+  }
 }
